@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Поиск пользователей</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../css/feed.css">
+    <link rel="stylesheet" href="../../mini-profile/css/mini-profile.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <!-- Фон и затемнение -->
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Кнопка смены фона -->
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+
+    <!-- Кнопка версии -->
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <!-- Лоадер -->
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="search-main">
+        <div class="search-container">
+            <div class="search-header glass-card">
+                <h1>
+                    <span>🔍</span> Поиск пользователей
+                </h1>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Введите имя или @тег пользователя..." autocomplete="off">
+                    <button class="search-button glass-btn" id="searchBtn">Найти</button>
+                </div>
+            </div>
+
+            <div id="results">
+                <div class="empty-state glass-card">
+                    <div class="empty-state-icon">🔍</div>
+                    <div>Введите имя или тег для поиска</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Правая панель -->
+    <div class="feed-sidebar" id="sidebar">
+        <div class="profile-mini-card glass-card" id="profile-mini-card">
+            <div class="profile-mini-avatar" id="profile-mini-avatar"></div>
+            <h3 onclick="showMiniProfile(currentUser.id)" id="sidebar-name">Загрузка...</h3>
+            <a href="../feed.html" class="profile-button glass-btn">Мой профиль</a>
+        </div>
+
+        <div class="controls-card glass-card">
+            <div class="control-buttons">
+                <a href="../feed.html" class="control-btn glass-btn">
+                    <span class="btn-text">Лента</span>
+                </a>
+                
+                <a href="search.html" class="control-btn glass-btn active">
+                    <span class="btn-text"> Поиск</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/animations.js"></script>
+    <script src="../../js/changelog.js"></script>
+    <script src="../../mini-profile/js/mini-profile.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

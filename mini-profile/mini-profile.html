@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Лента</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/feed.css">
+    <link rel="stylesheet" href="../mini-profile/css/mini-profile.css">
+</head>
+<body>
+    <!-- Фон и затемнение -->
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Кнопка смены фона -->
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+
+    <!-- Кнопка версии в левом углу -->
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <!-- Лоадер -->
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="feed-main">
+        <div class="feed-container">
+            <!-- Плавающая кнопка создания поста -->
+            <div class="create-post-float" id="createPostFloat">
+                <a href="/create-post.html" class="create-post-btn">+ СОЗДАТЬ ПОСТ</a>
+            </div>
+
+            <!-- Лента постов -->
+            <div class="feed" id="posts-container">
+                <div class="empty-state">Загрузка постов...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Правая панель -->
+    <div class="feed-sidebar" id="sidebar">
+        <div class="profile-mini-card" id="profile-mini-card">
+            <div class="profile-mini-avatar" id="profile-mini-avatar"></div>
+            <h3 onclick="showMiniProfile(currentUser.id)" id="sidebar-name">Загрузка...</h3>
+            <a href="/profile.html" class="profile-button">Мой профиль</a>
+        </div>
+
+        <div class="controls-card">
+            <div class="control-buttons">
+                <a href="feed.html" class="control-btn active">
+                    <span class="btn-text">Лента</span>
+                </a>
+                <button class="control-btn" id="notifications-btn">
+                    <span class="btn-text">Уведомления</span>
+                    <span class="notification-badge" id="notification-badge">0</span>
+                </button>
+                <button class="control-btn" id="namesake-btn">
+                    <span class="btn-text">Вы не один</span>
+                    <span class="namesake-badge" id="namesake-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Тестовая кнопка для проверки мини-профиля -->
+    <button onclick="showMiniProfile(1)" style="position:fixed; bottom:100px; right:20px; z-index:10000; background:#8B0000; color:white; padding:10px 15px; border:none; border-radius:20px; cursor:pointer;">
+        ТЕСТ МИНИ-ПРОФИЛЯ (ID=1)
+    </button>
+
+    <script src="../js/animations.js"></script>
+    <script src="../js/changelog.js"></script>
+    <script src="js/feed.js"></script>
+    <script src="../mini-profile/js/mini-profile.js"></script>
+    <script>
+        // ===== ФУНКЦИЯ ДЛЯ АВТОМАТИЧЕСКОГО ОБНОВЛЕНИЯ ВЕРСИИ =====
+        async function checkForUpdates() {
+            try {
+                const response = await fetch('/changelog.json?t=' + Date.now());
+                if (response.ok) {
+                    const changelog = await response.json();
+                    const currentVersion = changelog.version;
+                    const versionElement = document.getElementById('versionText');
+                    
+                    if (versionElement && currentVersion) {
+                        const oldVersion = versionElement.textContent;
+                        if (oldVersion !== `v${currentVersion}`) {
+                            versionElement.textContent = `v${currentVersion}`;
+                            showUpdateNotification(currentVersion);
+                        }
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка проверки обновлений:', error);
+            }
+        }
+
+        function showUpdateNotification(newVersion) {
+            const notification = document.createElement('div');
+            notification.className = 'update-notification';
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                left: 20px;
+                background: #8B0000;
+                color: white;
+                padding: 10px 16px;
+                border-radius: 30px;
+                font-size: 12px;
+                z-index: 1000;
+                animation: slideInLeft 0.3s ease;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            `;
+            notification.innerHTML = `🔄 Обновлено до ${newVersion}! Нажмите для просмотра изменений`;
+            notification.onclick = async () => {
+                const changelog = await loadChangelog();
+                showChangelogModal(changelog);
+                notification.remove();
+            };
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideOutLeft 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInLeft {
+                from { transform: translateX(-100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutLeft {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(-100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        setInterval(checkForUpdates, 30000);
+        checkForUpdates();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const versionBtn = document.getElementById('versionBtn');
+            if (versionBtn && typeof loadChangelog === 'function' && typeof showChangelogModal === 'function') {
+                versionBtn.addEventListener('click', async () => {
+                    const changelog = await loadChangelog();
+                    showChangelogModal(changelog);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

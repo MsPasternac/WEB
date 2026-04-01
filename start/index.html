@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Вход</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+    
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            <h2>добро пожаловать</h2>
+            
+            <div class="login-toggle">
+                <button class="toggle-btn active" id="toggleEmail">email</button>
+                <button class="toggle-btn" id="toggleTag">никнейм</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="loginInput" class="form-input" placeholder="email или никнейм" autocomplete="off">
+                    <div class="input-type-badge" id="inputTypeBadge"></div>
+                    <div class="hint" id="hint"></div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" id="passwordInput" class="form-input" placeholder="пароль">
+                </div>
+                
+                <button type="submit" class="login-btn normal" id="loginBtn">войти</button>
+            </form>
+            
+            <div class="footer">
+                нет аккаунта? <a href="register.html" id="registerLink">создать</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script src="js/changelog.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

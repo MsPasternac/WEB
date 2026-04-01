@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Редактировать профиль</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/edit-profile.css">
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <main class="profile-main">
+        <div class="profile-container">
+            <a href="/profile.html" class="back-button">← Назад в профиль</a>
+            
+            <div class="form-card">
+                <h2>✏️ Редактировать профиль</h2>
+                
+                <form id="edit-profile-form">
+                    <!-- Аватар -->
+                    <div class="avatar-section">
+                        <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('avatar-file').click()">
+                            <div class="avatar-image" id="avatarImage">
+                                <div class="default-avatar">?</div>
+                            </div>
+                            <div class="avatar-overlay">
+                                <span>📷 Изменить</span>
+                            </div>
+                        </div>
+                        <input type="file" id="avatar-file" accept="image/*" style="display: none;">
+                        <div class="avatar-url-input">
+                            <input type="text" id="avatar-url" placeholder="Или вставьте ссылку на фото">
+                            <button type="button" onclick="loadAvatarFromUrl()">Загрузить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Имя -->
+                    <div class="form-group">
+                        <label>Имя пользователя</label>
+                        <input type="text" id="user-name" placeholder="Ваше имя">
+                    </div>
+                    
+                    <!-- Цвет обводки -->
+                    <div class="form-group">
+                        <label>Цвет обводки мини-профиля</label>
+                        <div class="color-picker">
+                            <div class="color-option" style="background: #8B0000;" onclick="selectColor('#8B0000')"></div>
+                            <div class="color-option" style="background: #4ecdc4;" onclick="selectColor('#4ecdc4')"></div>
+                            <div class="color-option" style="background: #ff6b6b;" onclick="selectColor('#ff6b6b')"></div>
+                            <div class="color-option" style="background: #aaccff;" onclick="selectColor('#aaccff')"></div>
+                            <div class="color-option" style="background: #ffd93d;" onclick="selectColor('#ffd93d')"></div>
+                            <div class="color-option" style="background: #a78bfa;" onclick="selectColor('#a78bfa')"></div>
+                            <div class="color-option custom-color">
+                                <input type="color" id="custom-color" onchange="selectColor(this.value)">
+                                <span>🎨</span>
+                            </div>
+                        </div>
+                        <div class="color-preview-label">
+                            <span>Выбранный цвет:</span>
+                            <div class="color-preview" id="color-preview"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Задний фон -->
+                    <div class="form-group">
+                        <label>🎬 Задний фон профиля</label>
+                        
+                        <div class="bg-tabs">
+                            <button type="button" class="bg-tab active" id="bg-tab-file">📁 Загрузить файл</button>
+                            <button type="button" class="bg-tab" id="bg-tab-url">🔗 По ссылке</button>
+                            <button type="button" class="bg-tab" id="bg-tab-none">🚫 Без фона</button>
+                        </div>
+                        
+                        <div id="bg-file-panel" class="bg-panel active">
+                            <input type="file" id="bg-file" accept="image/*,video/*,.gif" style="display: none;">
+                            <button type="button" class="bg-upload-btn" onclick="document.getElementById('bg-file').click()">
+                                📂 Выбрать файл
+                            </button>
+                            <p class="hint">Поддерживаются: JPG, PNG, GIF, MP4, WebM</p>
+                        </div>
+                        
+                        <div id="bg-url-panel" class="bg-panel">
+                            <div class="bg-url-input">
+                                <input type="text" id="bg-url" placeholder="https://example.com/background.gif">
+                                <button type="button" onclick="loadBgFromUrl()">Загрузить</button>
+                            </div>
+                            <p class="hint">Вставьте ссылку на GIF, видео или изображение</p>
+                        </div>
+                        
+                        <div id="bg-none-panel" class="bg-panel">
+                            <p class="hint">Использовать стандартный черный фон</p>
+                        </div>
+                        
+                        <div class="bg-preview" id="bg-preview" style="display: none;">
+                            <div class="bg-preview-content"></div>
+                            <button type="button" class="bg-remove-btn" onclick="removeBackground()">🗑️ Удалить фон</button>
+                        </div>
+                    </div>
+                    
+                    <!-- О себе -->
+                    <div class="form-group">
+                        <label>О себе</label>
+                        <textarea id="user-bio" rows="4" placeholder="Расскажите о себе..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">💾 Сохранить изменения</button>
+                        <button type="button" class="cancel-btn" onclick="window.location.href='/profile.html'">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/animations.js"></script>
+    <script src="js/edit-profile.js"></script>
+</body>
+</html>

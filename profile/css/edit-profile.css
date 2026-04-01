@@ -1,0 +1,422 @@
+/* profile/css/edit-profile.css - полная версия */
+
+.profile-main {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.back-button:hover {
+    background: #8B0000;
+    transform: translateX(-5px);
+}
+
+/* Карточка формы с размытым фоном */
+.form-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 30px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+.form-card:hover {
+    border-color: rgba(78, 205, 196, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    background: linear-gradient(135deg, #fff, #aaccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Общие стили полей */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8B0000;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+}
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Аватар */
+.avatar-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+.avatar-preview {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(135deg, #5a0000, #2a0000);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+}
+.avatar-preview:hover {
+    transform: scale(1.02);
+    border-color: #8B0000;
+}
+.avatar-preview .avatar-image {
+    width: 100%;
+    height: 100%;
+}
+.avatar-preview .avatar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.avatar-preview .default-avatar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+}
+.avatar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.avatar-preview:hover .avatar-overlay {
+    opacity: 1;
+}
+.avatar-overlay span {
+    color: white;
+    font-size: 12px;
+}
+.avatar-url-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.avatar-url-input input {
+    flex: 1;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+}
+.avatar-url-input button {
+    padding: 10px 16px;
+    background: #8B0000;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.avatar-url-input button:hover {
+    background: #6a0000;
+}
+
+/* Выбор цвета */
+.color-picker {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+}
+.color-option:hover {
+    transform: scale(1.1);
+}
+.color-option.selected {
+    border-color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px currentColor;
+}
+.color-option.custom-color {
+    background: linear-gradient(135deg, #8B0000, #4ecdc4, #aaccff);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.color-option.custom-color input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.color-option.custom-color span {
+    font-size: 20px;
+    pointer-events: none;
+}
+.color-preview {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid white;
+    display: inline-block;
+    margin-left: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+.color-preview-label {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Задний фон */
+.bg-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.bg-tab {
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.bg-tab.active {
+    background: #8B0000;
+    border-color: #8B0000;
+}
+.bg-tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+}
+.bg-panel {
+    display: none;
+    margin-top: 10px;
+}
+.bg-panel.active {
+    display: block;
+}
+.bg-url-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+.bg-url-input input {
+    flex: 1;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    color: white;
+    font-size: 13px;
+}
+.bg-url-input button {
+    padding: 10px 16px;
+    background: #8B0000;
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+.bg-url-input button:hover {
+    background: #6a0000;
+}
+.bg-upload-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.bg-upload-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.bg-preview {
+    margin-top: 15px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+.bg-preview-content video,
+.bg-preview-content img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+}
+.bg-remove-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: rgba(255, 107, 107, 0.2);
+    border: 1px solid #ff6b6b;
+    border-radius: 20px;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+.bg-remove-btn:hover {
+    background: rgba(255, 107, 107, 0.3);
+}
+.hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+}
+
+/* Кнопки действий */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.submit-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.submit-btn {
+    background: #8B0000;
+    border: none;
+    color: white;
+}
+.submit-btn:hover {
+    background: #6a0000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.3);
+}
+.cancel-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+}
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+body.bg-active .submit-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+body.bg-active .submit-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .profile-main {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .form-card {
+        padding: 20px;
+    }
+    .form-card h2 {
+        font-size: 20px;
+    }
+    .color-picker {
+        justify-content: center;
+    }
+    .bg-tabs {
+        justify-content: center;
+    }
+    .bg-tab {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    .avatar-preview {
+        width: 100px;
+        height: 100px;
+    }
+    .avatar-preview .default-avatar {
+        font-size: 36px;
+    }
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .submit-btn, .cancel-btn {
+        padding: 10px;
+    }
+}

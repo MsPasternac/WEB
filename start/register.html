@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — PhotoFeed</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Фон и затемнение */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .bg-image.active {
+            opacity: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            transition: background 0.3s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.bg-active .overlay {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Кнопка смены фона - стеклянная */
+        .bg-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .bg-toggle-btn.normal {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .bg-toggle-btn.glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .bg-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Кнопка версии - стеклянная */
+        .version-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 80px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            font-size: 12px;
+            z-index: 1000;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .version-btn:hover {
+            background: rgba(139, 0, 0, 0.8);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Контейнер регистрации */
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* Стеклянная карточка */
+        .register-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .register-card:hover {
+            border-color: rgba(139, 0, 0, 0.4);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .register-card h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 12px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .register-card .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+
+        /* Стеклянные поля ввода */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 15px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #8B0000;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(139, 0, 0, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Стеклянная кнопка регистрации */
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(139, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .register-btn:hover::before {
+            left: 100%;
+        }
+
+        .register-btn:hover {
+            background: #8B0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .register-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Стеклянная ссылка */
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: rgba(139, 0, 0, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-left: 6px;
+        }
+
+        .login-link a:hover {
+            background: #8B0000;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Стеклянные сообщения */
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #ff8a8a;
+            font-size: 14px;
+            display: none;
+            animation: fadeInScale 0.3s ease;
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            color: #8aff8a;
+            font-size: 14px;
+            display: none;
+            animation: fadeInScale 0.3s ease;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* Анимации */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .register-container {
+                padding: 15px;
+            }
+            .register-card {
+                padding: 30px 24px;
+            }
+            .register-card h1 {
+                font-size: 28px;
+            }
+            .form-group input {
+                padding: 12px 16px;
+            }
+            .register-btn {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фон и затемнение -->
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Кнопка смены фона - стеклянная -->
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+
+    <!-- Кнопка версии - стеклянная -->
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <div class="register-container">
+        <div class="register-card">
+            <h1>
+                <span>📸</span> PhotoFeed
+            </h1>
+            <div class="subtitle">Создайте новый аккаунт</div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>👤 Имя пользователя</label>
+                    <input type="text" id="name" placeholder="Введите имя" required autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label>🏷️ Тег (@username)</label>
+                    <input type="text" id="tag" placeholder="username" required autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label>📧 Email</label>
+                    <input type="email" id="email" placeholder="your@email.com" required autocomplete="off">
+                </div>
+                
+                <div class="form-group">
+                    <label>🔒 Пароль</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="register-btn" id="registerBtn">Зарегистрироваться</button>
+            </form>
+            
+            <div class="login-link">
+                Уже есть аккаунт? <a href="index.html" id="loginLink">Войти</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/animations.js"></script>
+    <script>
+        let bgActive = false;
+        const GIF_URL = 'https://i.pinimg.com/originals/58/f0/33/58f033852717142f03f4155b3d04d4bd.gif';
+        
+        const bgImage = document.getElementById('bgImage');
+        const overlay = document.getElementById('overlay');
+        const bgToggleBtn = document.getElementById('bgToggleBtn');
+        
+        function updateStyles() {
+            if (bgActive) {
+                bgToggleBtn.className = 'bg-toggle-btn glass';
+            } else {
+                bgToggleBtn.className = 'bg-toggle-btn normal';
+            }
+        }
+        
+        const savedBgState = localStorage.getItem('bgActive');
+        if (savedBgState === 'true') {
+            bgActive = true;
+            document.body.classList.add('bg-active');
+            bgImage.src = GIF_URL;
+            bgImage.classList.add('active');
+            overlay.style.background = 'rgba(0, 0, 0, 0.5)';
+        }
+        updateStyles();
+        
+        bgToggleBtn.addEventListener('click', () => {
+            bgActive = !bgActive;
+            localStorage.setItem('bgActive', bgActive);
+            if (bgActive) {
+                document.body.classList.add('bg-active');
+                bgImage.src = GIF_URL;
+                bgImage.classList.add('active');
+                overlay.style.background = 'rgba(0, 0, 0, 0.5)';
+            } else {
+                document.body.classList.remove('bg-active');
+                bgImage.classList.remove('active');
+                overlay.style.background = 'rgba(0, 0, 0, 0)';
+                setTimeout(() => { if (!bgActive) bgImage.src = ''; }, 500);
+            }
+            updateStyles();
+        });
+        
+        const versionBtn = document.getElementById('versionBtn');
+        if (versionBtn) {
+            versionBtn.addEventListener('click', () => {
+                if (typeof loadChangelog === 'function' && typeof showChangelogModal === 'function') {
+                    loadChangelog().then(changelog => showChangelogModal(changelog));
+                } else {
+                    alert('📋 PhotoFeed v1.0.1\n\n✨ Улучшенный дизайн\n🔍 Добавлен поиск\n🎬 Киношный режим');
+                }
+            });
+        }
+        
+        const form = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        
+        let tagTimeout;
+        const tagInput = document.getElementById('tag');
+        
+        tagInput.addEventListener('input', async () => {
+            clearTimeout(tagTimeout);
+            const tag = tagInput.value.trim();
+            if (tag.length < 3) return;
+            
+            tagTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/api/check-tag/${encodeURIComponent(tag)}`);
+                    const data = await response.json();
+                    
+                    if (!data.available) {
+                        errorMessage.textContent = '⚠️ Тег уже занят';
+                        errorMessage.style.display = 'block';
+                        tagInput.style.borderColor = '#ff6b6b';
+                    } else {
+                        errorMessage.style.display = 'none';
+                        tagInput.style.borderColor = 'rgba(255,255,255,0.2)';
+                    }
+                } catch (err) {
+                    console.error('Ошибка проверки тега:', err);
+                }
+            }, 500);
+        });
+        
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const tag = document.getElementById('tag').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            if (!name || !tag || !email || !password) {
+                errorMessage.textContent = '❌ Заполните все поля';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (tag.includes(' ')) {
+                errorMessage.textContent = '❌ Тег не должен содержать пробелов';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (!/^[a-zA-Z0-9_]{3,20}$/.test(tag)) {
+                errorMessage.textContent = '❌ Тег должен содержать только латинские буквы, цифры и _ (3-20 символов)';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 4) {
+                errorMessage.textContent = '❌ Пароль должен быть не менее 4 символов';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '<span class="loader"></span> Регистрация...';
+            
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, tag, email, password, bio: 'Новый пользователь' })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    successMessage.textContent = '✅ Регистрация успешна! Перенаправление...';
+                    successMessage.style.display = 'block';
+                    localStorage.setItem('currentUserId', data.user.id);
+                    
+                    setTimeout(() => {
+                        window.location.href = 'feed.html';
+                    }, 1500);
+                } else {
+                    errorMessage.textContent = '❌ ' + (data.error || 'Ошибка регистрации');
+                    errorMessage.style.display = 'block';
+                    registerBtn.disabled = false;
+                    registerBtn.innerHTML = 'Зарегистрироваться';
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                errorMessage.textContent = '❌ Ошибка подключения к серверу. Проверьте, запущен ли сервер.';
+                errorMessage.style.display = 'block';
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = 'Зарегистрироваться';
+            }
+        });
+        
+        document.getElementById('loginLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

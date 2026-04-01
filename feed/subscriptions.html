@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Подписки</title>
+    <style>
+        /* ===== ГЛОБАЛЬНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Фон */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .bg-image.active {
+            opacity: 1;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+            transition: background 0.3s;
+        }
+
+        body.bg-active .overlay {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Кнопка смены фона */
+        .bg-toggle-btn {
+            position: fixed !important;
+            bottom: 20px !important;
+            right: 20px !important;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .bg-toggle-btn.normal {
+            background: #8B0000;
+            color: white;
+        }
+
+        .bg-toggle-btn.normal:hover {
+            background: #6a0000;
+            transform: scale(1.1);
+        }
+
+        .bg-toggle-btn.glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Кнопка версии */
+        .version-btn {
+            position: fixed !important;
+            bottom: 20px !important;
+            left: 20px !important;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .version-btn:hover {
+            background: #8B0000;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Лоадер */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(139, 0, 0, 0.3);
+            border-top-color: #8B0000;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== СТИЛИ СТРАНИЦЫ ===== */
+        .subscriptions-main {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Вкладки как в feed */
+        .feed-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 60px;
+            padding: 5px;
+            position: sticky;
+            top: 20px;
+            z-index: 99;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tab-link {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .tab-link.active {
+            background: #8B0000;
+            color: white;
+            box-shadow: 0 2px 10px rgba(139, 0, 0, 0.3);
+        }
+
+        .tab-link:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .tab-badge {
+            background: #8B0000;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-left: 5px;
+        }
+
+        /* Эффект прозрачности при скролле */
+        .feed-tabs.transparent {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(15px);
+        }
+
+        .feed-tabs.very-transparent {
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+        }
+
+        body.bg-active .feed-tabs {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        body.bg-active .feed-tabs.transparent {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        body.bg-active .feed-tabs.very-transparent {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Заголовок */
+        .subscriptions-header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .subscriptions-header h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: white;
+        }
+
+        .subscriptions-header .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        /* Счетчик подписок */
+        .counter-card {
+            background: rgba(139, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .counter-card:hover {
+            background: rgba(139, 0, 0, 0.25);
+            transform: translateY(-3px);
+        }
+
+        .counter-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff6b6b;
+            line-height: 1;
+        }
+
+        .counter-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        /* Лента постов */
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Пост */
+        .post {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .post:hover {
+            border-color: var(--post-color, #8B0000);
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8B0000, #5a0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .post:hover .post-avatar {
+            border-color: var(--post-color, #8B0000);
+        }
+
+        .post-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-avatar .default-avatar {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .post-info {
+            flex: 1;
+        }
+
+        .post-author {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .post-author:hover {
+            color: var(--post-color, #aaccff);
+        }
+
+        .post-tag {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-left: 8px;
+        }
+
+        .post-date {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 4px;
+        }
+
+        .post-actions-header {
+            display: flex;
+            gap: 10px;
+        }
+
+        .post-action-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 5px 8px;
+            font-size: 14px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .post-action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .post-action-btn.delete {
+            color: #ff6b6b;
+        }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+            word-wrap: break-word;
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .post-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comment-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .comment-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Пустое состояние */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        /* Правая панель */
+        .feed-sidebar {
+            position: fixed;
+            right: 30px;
+            top: 100px;
+            width: 280px;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .feed-sidebar.scrolled {
+            opacity: 0.85;
+        }
+
+        .profile-mini-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: border-color 0.3s;
+        }
+
+        .profile-mini-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8B0000, #5a0000);
+            border: 3px solid var(--user-color, #8B0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-mini-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-mini-avatar .default-avatar {
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .profile-mini-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile-mini-card h3:hover {
+            color: var(--user-color, #aaccff);
+        }
+
+        .profile-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .profile-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .controls-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .control-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-btn {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 14px;
+            gap: 8px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(3px);
+        }
+
+        .control-btn.active {
+            background: rgba(139, 0, 0, 0.3);
+            border-color: #8B0000;
+        }
+
+        .control-btn .btn-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        /* Стили мини-профиля */
+        .mini-profile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .mini-profile-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            background: rgba(20, 20, 30, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 24px;
+            z-index: 2001;
+            border: 1px solid var(--modal-color, #8B0000);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .mini-profile-avatar-lg {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8B0000, #5a0000);
+            border: 3px solid var(--modal-color, #8B0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-profile-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-profile-avatar-lg .default-avatar {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .mini-profile-name-lg {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .mini-profile-tag-lg {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .mini-profile-bio-lg {
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .mini-profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 24px;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mini-profile-stats div {
+            text-align: center;
+        }
+
+        .mini-profile-stats .number {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--modal-color, #8B0000);
+        }
+
+        .mini-profile-stats .label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .mini-profile-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .mini-profile-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .mini-profile-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mini-profile-btn.primary {
+            background: var(--modal-color, #8B0000);
+        }
+
+        .mini-profile-btn.primary:hover {
+            background: var(--modal-color, #6a0000);
+        }
+
+        .mini-profile-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mini-profile-close:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1000px) {
+            .feed-sidebar {
+                position: static;
+                width: 100%;
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .subscriptions-main {
+                padding: 15px;
+                margin: 20px auto;
+            }
+            
+            .post {
+                padding: 15px;
+            }
+            
+            .post-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .post-author {
+                font-size: 14px;
+            }
+            
+            .tab-link {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+            
+            .counter-number {
+                font-size: 36px;
+            }
+            
+            .mini-profile-modal {
+                width: 90%;
+                max-width: 320px;
+                padding: 20px;
+            }
+
+            .mini-profile-avatar-lg {
+                width: 80px;
+                height: 80px;
+            }
+
+            .mini-profile-name-lg {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фон и затемнение -->
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Кнопка смены фона -->
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+
+    <!-- Кнопка версии -->
+    <div class="version-btn" id="versionBtn">
+        <span class="icon"></span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <!-- Лоадер -->
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="subscriptions-main">
+        <div class="subscriptions-container">
+            <!-- Вкладки навигации как в feed -->
+            <div class="feed-tabs" id="feedTabs">
+                <a href="/feed.html" class="tab-link">
+                    <span></span> Все посты
+                </a>
+                <a href="/namesakes.html" class="tab-link">
+                    <span></span> Тёзки
+                    <span class="tab-badge" id="namesakesTabBadge" style="display: none;">0</span>
+                </a>
+                <a href="/feed/subscriptions.html" class="tab-link active">
+                    <span></span> Подписки
+                    <span class="tab-badge" id="subscriptionsTabBadge" style="display: none;">0</span>
+                </a>
+            </div>
+
+            <div class="subscriptions-header">
+                <h1>
+                    <span></span> Подписки
+                </h1>
+                <div class="subtitle">Посты пользователей, на которых вы подписаны</div>
+            </div>
+
+            <!-- Счетчик подписок -->
+            <div class="counter-card" id="counterCard">
+                <div class="counter-number" id="counterNumber">0</div>
+                <div class="counter-text" id="counterText">подписок</div>
+            </div>
+
+            <!-- Лента постов -->
+            <div class="feed" id="posts-container">
+                <div class="empty-state">
+                    <div class="empty-state-icon"></div>
+                    <div>Загрузка...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Правая панель -->
+    <div class="feed-sidebar" id="sidebar">
+        <div class="profile-mini-card" id="profile-mini-card">
+            <div class="profile-mini-avatar" id="profile-mini-avatar"></div>
+            <h3 onclick="showMiniProfile(currentUser?.id)" id="sidebar-name">Загрузка...</h3>
+            <a href="/profile.html" class="profile-button">Мой профиль</a>
+        </div>
+
+        <div class="controls-card">
+            <div class="control-buttons">
+                <a href="/feed/feed.html" class="control-btn">
+                    <span class="btn-text"> Лента</span>
+                </a>
+                
+                <a href="/feed/search/search.html" class="control-btn">
+                    <span class="btn-text"> Поиск</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ОСНОВНАЯ ЛОГИКА =====
+        let currentUser = null;
+        let allUsers = [];
+        let allPosts = [];
+        let subscriptions = [];
+        let bgActive = false;
+        const GIF_URL = 'https://i.pinimg.com/originals/58/f0/33/58f033852717142f03f4155b3d04d4bd.gif';
+        
+        const bgImage = document.getElementById('bgImage');
+        const overlay = document.getElementById('overlay');
+        const bgToggleBtn = document.getElementById('bgToggleBtn');
+        
+        // ===== ЭФФЕКТ ПРОЗРАЧНОСТИ ПРИ СКРОЛЛЕ =====
+        function initScrollEffects() {
+            const tabsContainer = document.getElementById('feedTabs');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (!tabsContainer) return;
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                
+                if (scrollY > 150) {
+                    tabsContainer.classList.add('very-transparent');
+                    tabsContainer.classList.remove('transparent');
+                } else if (scrollY > 50) {
+                    tabsContainer.classList.add('transparent');
+                    tabsContainer.classList.remove('very-transparent');
+                } else {
+                    tabsContainer.classList.remove('transparent');
+                    tabsContainer.classList.remove('very-transparent');
+                }
+                
+                if (sidebar) {
+                    if (scrollY > 100) sidebar.classList.add('scrolled');
+                    else sidebar.classList.remove('scrolled');
+                }
+            });
+        }
+        
+        // ===== ПОЛУЧИТЬ ЦВЕТ ПОЛЬЗОВАТЕЛЯ =====
+        function getUserColor(userId) {
+            const savedColor = localStorage.getItem(`borderColor_${userId}`);
+            if (savedColor && savedColor !== 'null' && savedColor !== '') {
+                return savedColor;
+            }
+            return '#8B0000';
+        }
+        
+        // ===== ПРИМЕНИТЬ ЦВЕТ =====
+        function applyUserColor() {
+            if (!currentUser) return;
+            const userColor = getUserColor(currentUser.id);
+            document.documentElement.style.setProperty('--user-color', userColor);
+            
+            const miniAvatar = document.querySelector('.profile-mini-avatar');
+            if (miniAvatar) miniAvatar.style.borderColor = userColor;
+            
+            const sidebarName = document.getElementById('sidebar-name');
+            if (sidebarName) sidebarName.style.color = userColor;
+        }
+        
+        // ===== ФУНКЦИИ АВАТАРА =====
+        function setAvatar(container, userData) {
+            if (!container) return;
+            container.innerHTML = '';
+            const firstLetter = (userData.name || 'U')[0].toUpperCase();
+            
+            if (userData.avatar && userData.avatar !== 'null' && userData.avatar !== '') {
+                const img = document.createElement('img');
+                img.src = userData.avatar;
+                img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+                img.onerror = () => {
+                    container.innerHTML = `<div class="default-avatar">${firstLetter}</div>`;
+                };
+                container.appendChild(img);
+            } else {
+                container.innerHTML = `<div class="default-avatar">${firstLetter}</div>`;
+            }
+        }
+        
+        // ===== ЗАГРУЗКА ПОЛЬЗОВАТЕЛЯ =====
+        async function loadCurrentUser() {
+            const userId = localStorage.getItem('currentUserId');
+            if (!userId) {
+                window.location.href = '../start/index.html';
+                return false;
+            }
+            try {
+                const response = await fetch(`/api/users/${userId}`);
+                if (!response.ok) throw new Error('Пользователь не найден');
+                currentUser = await response.json();
+                window.currentUser = currentUser;
+                
+                document.getElementById('sidebar-name').textContent = currentUser.name;
+                setAvatar(document.getElementById('profile-mini-avatar'), currentUser);
+                applyUserColor();
+                
+                return true;
+            } catch (error) {
+                console.error('Ошибка:', error);
+                return false;
+            }
+        }
+        
+        // ===== ЗАГРУЗКА ПОДПИСОК =====
+        async function loadSubscriptions() {
+            const userId = currentUser?.id;
+            if (!userId) return [];
+            try {
+                const response = await fetch(`/api/friends/${userId}`);
+                if (!response.ok) return [];
+                const data = await response.json();
+                subscriptions = Array.isArray(data) ? data.map(f => f.friend_id || f.following_id).filter(id => id) : [];
+                updateCounter(subscriptions.length);
+                return subscriptions;
+            } catch (error) {
+                console.error('Ошибка загрузки подписок:', error);
+                return [];
+            }
+        }
+        
+        // ===== ЗАГРУЗКА ВСЕХ ПОЛЬЗОВАТЕЛЕЙ =====
+        async function loadAllUsers() {
+            try {
+                const response = await fetch('/api/users');
+                allUsers = await response.json();
+                return allUsers;
+            } catch (error) {
+                console.error('Ошибка загрузки пользователей:', error);
+                return [];
+            }
+        }
+        
+        // ===== ЗАГРУЗКА ВСЕХ ПОСТОВ =====
+        async function loadAllPosts() {
+            try {
+                const response = await fetch('/api/posts');
+                allPosts = await response.json();
+                return allPosts;
+            } catch (error) {
+                console.error('Ошибка загрузки постов:', error);
+                return [];
+            }
+        }
+        
+        // ===== ОБНОВЛЕНИЕ БЕЙДЖЕЙ =====
+        async function updateBadges() {
+            if (!currentUser || !allUsers.length) return;
+            
+            // Обновляем бейдж тезок
+            const namesakesCount = allUsers.filter(u => 
+                u.id != currentUser.id && u.name && 
+                u.name.toLowerCase() === currentUser.name.toLowerCase()
+            ).length;
+            
+            const namesakeBadge = document.getElementById('namesakesTabBadge');
+            if (namesakeBadge) {
+                if (namesakesCount > 0) {
+                    namesakeBadge.textContent = namesakesCount;
+                    namesakeBadge.style.display = 'inline-block';
+                } else {
+                    namesakeBadge.style.display = 'none';
+                }
+            }
+            
+            // Обновляем бейдж подписок
+            const subsBadge = document.getElementById('subscriptionsTabBadge');
+            if (subsBadge) {
+                if (subscriptions.length > 0) {
+                    subsBadge.textContent = subscriptions.length;
+                    subsBadge.style.display = 'inline-block';
+                } else {
+                    subsBadge.style.display = 'none';
+                }
+            }
+        }
+        
+        // ===== ОБНОВЛЕНИЕ СЧЕТЧИКА =====
+        function updateCounter(count) {
+            const counterNumber = document.getElementById('counterNumber');
+            const counterText = document.getElementById('counterText');
+            
+            counterNumber.textContent = count;
+            
+            let text = '';
+            if (count === 0) text = 'подписок';
+            else if (count === 1) text = 'подписка';
+            else if (count >= 2 && count <= 4) text = 'подписки';
+            else text = 'подписок';
+            
+            counterText.textContent = text;
+        }
+        
+        // ===== ФИЛЬТРАЦИЯ ПОСТОВ ПО ПОДПИСКАМ =====
+        function filterPostsBySubscriptions() {
+            if (!allPosts.length || !subscriptions.length) return [];
+            
+            return allPosts.filter(post => subscriptions.includes(post.user_id));
+        }
+        
+        // ===== ОТОБРАЖЕНИЕ ЛЕНТЫ =====
+        async function renderFeed() {
+            const container = document.getElementById('posts-container');
+            
+            const filteredPosts = filterPostsBySubscriptions();
+            
+            if (filteredPosts.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⭐</div>
+                        <div>Нет постов от подписок</div>
+                        <div style="font-size: 12px; margin-top: 10px;">Подпишитесь на пользователей, чтобы видеть их посты</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredPosts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+            container.innerHTML = '';
+            
+            for (const post of filteredPosts) {
+                const author = allUsers.find(u => u.id === post.user_id) || { name: 'Пользователь', tag: 'user', avatar: null };
+                const authorColor = getUserColor(post.user_id);
+                
+                const postDiv = document.createElement('div');
+                postDiv.className = 'post';
+                postDiv.style.setProperty('--post-color', authorColor);
+                
+                const avatarContainer = document.createElement('div');
+                avatarContainer.className = 'post-avatar';
+                avatarContainer.onclick = () => showMiniProfile(post.user_id);
+                setAvatar(avatarContainer, author);
+                
+                let actionBtns = '';
+                if (post.user_id === currentUser?.id) {
+                    actionBtns = `
+                        <button class="post-action-btn" onclick="editPost(${post.id})">✏️</button>
+                        <button class="post-action-btn delete" onclick="deletePost(${post.id})">🗑️</button>
+                    `;
+                }
+                
+                const imageHtml = post.image ? `<img src="${post.image}" class="post-image" onclick="enlargeImage('${post.image}')">` : '';
+                
+                postDiv.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-avatar-placeholder"></div>
+                        <div class="post-info">
+                            <div>
+                                <span class="post-author" onclick="showMiniProfile(${post.user_id})" style="color: ${authorColor}">${escapeHtml(author.name)}</span>
+                                <span class="post-tag">@${escapeHtml(author.tag || 'user')}</span>
+                            </div>
+                            <div class="post-date">${formatDate(post.created_at)}</div>
+                        </div>
+                        <div class="post-actions-header">${actionBtns}</div>
+                    </div>
+                    <div class="post-content">${escapeHtml(post.caption || '')}</div>
+                    ${imageHtml}
+                    <div class="post-footer">
+                        <button class="comment-btn" onclick="openPostWithComments(${post.id})">💬 Комментарии</button>
+                    </div>
+                `;
+                
+                const placeholder = postDiv.querySelector('.post-avatar-placeholder');
+                if (placeholder) placeholder.parentNode.replaceChild(avatarContainer, placeholder);
+                container.appendChild(postDiv);
+            }
+        }
+        
+        // ===== ПОКАЗАТЬ МИНИ-ПРОФИЛЬ =====
+        async function showMiniProfile(userId) {
+            if (!userId) return;
+            
+            let user = allUsers.find(u => u.id == userId);
+            if (!user) {
+                try {
+                    const response = await fetch(`/api/users/${userId}`);
+                    if (response.ok) user = await response.json();
+                } catch (error) {
+                    console.error('Ошибка загрузки пользователя:', error);
+                }
+            }
+            if (!user) {
+                alert('Пользователь не найден');
+                return;
+            }
+            
+            const userColor = getUserColor(user.id);
+            
+            const overlayDiv = document.createElement('div');
+            overlayDiv.className = 'mini-profile-overlay';
+            
+            const modal = document.createElement('div');
+            modal.className = 'mini-profile-modal';
+            modal.style.setProperty('--modal-color', userColor);
+            
+            const firstLetter = (user.name || 'U')[0].toUpperCase();
+            
+            modal.innerHTML = `
+                <button class="mini-profile-close">&times;</button>
+                <div class="mini-profile-avatar-lg" id="miniProfileAvatar">
+                    ${user.avatar && user.avatar !== 'null' && user.avatar !== '' ? 
+                        `<img src="${user.avatar}" alt="avatar">` : 
+                        `<div class="default-avatar">${firstLetter}</div>`}
+                </div>
+                <div class="mini-profile-name-lg">${escapeHtml(user.name)}</div>
+                <div class="mini-profile-tag-lg">@${escapeHtml(user.tag || user.name.toLowerCase())}</div>
+                <div class="mini-profile-bio-lg">${escapeHtml(user.bio || 'Нет описания')}</div>
+                <div class="mini-profile-stats">
+                    <div><div class="number">${user.posts || 0}</div><div class="label">постов</div></div>
+                    <div><div class="number">${user.followers || 0}</div><div class="label">подписчиков</div></div>
+                    <div><div class="number">${user.following || 0}</div><div class="label">подписок</div></div>
+                </div>
+                <div class="mini-profile-buttons">
+                    <button class="mini-profile-btn" onclick="viewProfile(${user.id})">📱 Профиль</button>
+                    <button class="mini-profile-btn primary" onclick="closeMiniProfile()">✖ Закрыть</button>
+                </div>
+            `;
+            
+            overlayDiv.appendChild(modal);
+            document.body.appendChild(overlayDiv);
+            
+            const closeBtn = modal.querySelector('.mini-profile-close');
+            closeBtn.onclick = () => closeMiniProfile();
+            overlayDiv.onclick = (e) => { if (e.target === overlayDiv) closeMiniProfile(); };
+            
+            if (user.avatar && user.avatar !== 'null' && user.avatar !== '') {
+                const avatarDiv = document.getElementById('miniProfileAvatar');
+                if (avatarDiv) {
+                    const img = document.createElement('img');
+                    img.src = user.avatar;
+                    img.onload = () => { avatarDiv.innerHTML = ''; avatarDiv.appendChild(img); };
+                    img.onerror = () => { avatarDiv.innerHTML = `<div class="default-avatar">${firstLetter}</div>`; };
+                }
+            }
+            
+            window.closeMiniProfile = () => { if (document.body.contains(overlayDiv)) document.body.removeChild(overlayDiv); };
+            window.viewProfile = (id) => { window.location.href = `/profile.html?id=${id}`; };
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[m]);
+        }
+        
+        function formatDate(dateStr) {
+            if (!dateStr) return 'только что';
+            const date = new Date(dateStr);
+            const now = new Date();
+            const diff = now - date;
+            if (diff < 60000) return 'только что';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)} мин назад`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)} ч назад`;
+            return date.toLocaleDateString();
+        }
+        
+        async function deletePost(postId) {
+            if (!confirm('Удалить пост?')) return;
+            try {
+                await fetch(`/api/posts/${postId}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userId: currentUser.id })
+                });
+                await loadAllPosts();
+                await renderFeed();
+            } catch (error) {
+                alert('Ошибка при удалении');
+            }
+        }
+        
+        function editPost(postId) { window.location.href = `/edit-post.html?id=${postId}`; }
+        function openPostWithComments(postId) { window.location.href = `/post.html?id=${postId}`; }
+        
+        function enlargeImage(src) {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;align-items:center;justify-content:center;z-index:1000;cursor:pointer';
+            const img = document.createElement('img');
+            img.src = src;
+            img.style.cssText = 'max-width:90%;max-height:90%;border-radius:10px';
+            modal.appendChild(img);
+            modal.onclick = () => modal.remove();
+            document.body.appendChild(modal);
+        }
+        
+        // ===== ФОН =====
+        function updateStyles() {
+            bgToggleBtn.className = bgActive ? 'bg-toggle-btn glass' : 'bg-toggle-btn normal';
+        }
+        
+        const savedBgState = localStorage.getItem('bgActive');
+        if (savedBgState === 'true') {
+            bgActive = true;
+            document.body.classList.add('bg-active');
+            bgImage.src = GIF_URL;
+            bgImage.classList.add('active');
+            overlay.style.background = 'rgba(0, 0, 0, 0.7)';
+        }
+        updateStyles();
+        
+        bgToggleBtn.addEventListener('click', () => {
+            bgActive = !bgActive;
+            localStorage.setItem('bgActive', bgActive);
+            if (bgActive) {
+                document.body.classList.add('bg-active');
+                bgImage.src = GIF_URL;
+                bgImage.classList.add('active');
+                overlay.style.background = 'rgba(0, 0, 0, 0.7)';
+            } else {
+                document.body.classList.remove('bg-active');
+                bgImage.classList.remove('active');
+                overlay.style.background = 'rgba(0, 0, 0, 0.6)';
+                setTimeout(() => { if (!bgActive) bgImage.src = ''; }, 500);
+            }
+            updateStyles();
+        });
+        
+        // ===== ЗАПУСК =====
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loader = document.getElementById('loader');
+            if (loader) loader.style.display = 'flex';
+            
+            const userLoaded = await loadCurrentUser();
+            if (userLoaded) {
+                await loadAllUsers();
+                await loadAllPosts();
+                await loadSubscriptions();
+                await updateBadges();
+                await renderFeed();
+                initScrollEffects();
+            }
+            
+            if (loader) loader.style.display = 'none';
+            
+            // Кнопка версии
+            const versionBtn = document.getElementById('versionBtn');
+            if (versionBtn) {
+                versionBtn.addEventListener('click', () => {
+                    alert('📋 PhotoFeed v1.0.1\n\n⭐ Подписки\n🎬 Киношный режим\n🔍 Поиск пользователей');
+                });
+            }
+        });
+        
+        // Экспорт
+        window.showMiniProfile = showMiniProfile;
+        window.deletePost = deletePost;
+        window.editPost = editPost;
+        window.enlargeImage = enlargeImage;
+        window.openPostWithComments = openPostWithComments;
+        window.currentUser = currentUser;
+    </script>
+</body>
+</html>

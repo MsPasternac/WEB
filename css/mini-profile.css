@@ -1,0 +1,119 @@
+/* mini-profile.css - общие стили для мини-профиля на всех страницах */
+
+.mini-profile-card {
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    transition: border-color 0.3s;
+}
+
+.mini-profile-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid;
+    border-color: inherit;
+    transition: transform 0.3s;
+}
+
+.mini-profile-avatar:hover {
+    transform: scale(1.05);
+}
+
+.mini-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mini-profile-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.mini-profile-tag {
+    font-size: 14px;
+    color: #aaccff;
+    margin-bottom: 15px;
+}
+
+/* mini-profile.css - общие стили для мини-профиля */
+
+/* mini-profile.css - общие стили для мини-профиля */
+
+.mini-profile-card {
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    transition: border-color 0.3s;
+    cursor: pointer;
+}
+
+.mini-profile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mini-profile-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid;
+    border-color: inherit;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.mini-profile-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px currentColor;
+}
+
+.mini-profile-avatar video,
+.mini-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mini-profile-card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: white;
+    transition: color 0.3s;
+}
+
+.mini-profile-card:hover h3 {
+    color: #4ecdc4;
+}
+
+.mini-profile-tag {
+    font-size: 14px;
+    color: #aaccff;
+    margin-bottom: 15px;
+}
+
+/* Анимация для видео */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 currentColor; }
+    70% { box-shadow: 0 0 10px 5px currentColor; }
+    100% { box-shadow: 0 0 0 0 currentColor; }
+}
+
+.mini-profile-avatar video {
+    animation: pulse 2s infinite;
+}

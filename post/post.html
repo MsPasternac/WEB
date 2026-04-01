@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Пост</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/post.css">
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text">v1.0.1</span>
+    </div>
+
+    <main class="post-main">
+        <div class="post-container">
+            <a href="/feed.html" class="back-button">← Назад к ленте</a>
+            <div id="post-container"></div>
+            
+            <!-- Секция комментариев -->
+            <div class="comments-section">
+                <h3>💬 Комментарии <span id="comments-count">0</span></h3>
+                
+                <div class="add-comment">
+                    <div class="comment-input-wrapper">
+                        <div class="comment-avatar" id="comment-avatar"></div>
+                        <textarea id="comment-text" class="comment-input" placeholder="Написать комментарий..."></textarea>
+                        <button class="comment-submit" onclick="addComment()">Отправить</button>
+                    </div>
+                </div>
+                
+                <div class="comments-list" id="comments-list">
+                    <div class="empty-comments">Загрузка комментариев...</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/animations.js"></script>
+    <script src="js/post.js"></script>
+    <script src="../js/changelog.js"></script>
+    <script src="../js/global-bg.js"></script>
+</body>
+</html>

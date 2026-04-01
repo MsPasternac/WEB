@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "id": 1773305720061,
+      "name": "семен",
+      "email": "w@gmail.com",
+      "password": "123456",
+      "bio": "Новый пользователь",
+      "avatar": "avatar-placeholder.jpg",
+      "posts": 3,
+      "followers": 0,
+      "following": 0,
+      "reg_date": "2026-03-12T08:55:20.061Z"
+    },
+    {
+      "id": 1773648606535,
+      "name": "cемен",
+      "email": "q1@gmail.com",
+      "password": "123456",
+      "bio": "Новый пользователь",
+      "avatar": "avatar-placeholder.jpg",
+      "posts": 3,
+      "followers": 0,
+      "following": 0,
+      "reg_date": "2026-03-16T08:10:06.535Z"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1773648891625,
+      "userId": 1773648606535,
+      "userName": "cемен",
+      "caption": "",
+      "time": "16.03.2026, 11:14:51",
+      "created_at": "2026-03-16T08:14:51.625Z",
+      "likes": 0,
+      "comments": [],
+      "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAAnCAYAAADtl7EyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARaSURBVHhe7ZnbSxVBHMdH/4D0MX0w4gRqWtkFMgi6PKRHgx7NtHqIqOyCEEUhEiFS9BRdrIgeKs187CEvPXQBQ4PSLlYGHSIf1BdD+wfM75z5dWbXPezucee4en4fGGZ3/J2Z38x89ze/XbPKSopnhWd8mCaF+shSNZF63+gpCM+Y4MhWtQeCFBXAtV5SZ2G/ZkzgUVhBbB1vfyaR7R4vFioI9xGY5YeKWMk2PghRMZnInLBo81HrQmBRMamTjTcq6/uZXWAM4x8fb4V+YGFmOoaExWQ6AQuLj1EmTgDCIjGxoJgEKQhLFxKLiXHGp7CchVRbd1AMj4zK2gv2/xIyyw8fwgouOnGcW/4EnLwz6aAiWiUaTp1Rd+HEo7A4xoSJSGSNOHq8QVxoalYt4YMj1hKk7dYN0dXZIWpq60IrLhdhIVLNymRbT7iRqOslGc+6+yx2enK/afMW2YaFIbtHT7oc21FwDehFgYrTwtptULy+WOi87h+09AHfAPUPf3Vwr9uZ5GprS6jFpYQVF9D8YoU2/c2rl2JjaZEs1660ivMXm5RFAmwKIDssAuzsG1wZrRYDb/ulzaEDNapVyAV72tEu248crhcFBatkn8dOnPzfJ/yAnb6R12+2yXHgF9nR2PibVzDPsbHflrEePGyXY3V2PJZ9rlu/wSI23GPcoQ/vZZtpwiyuOWHNF5Adktmllla52I2nG2Q7wCJj0XWwgTm5uWJfVYVqiS8Cfru/rl61xEEb/mbny+dPsm+AjcI9+rx357ZsA+THnsqorLHJO3btlotNvwXoHz7ib15A5JmZnrYIHWOhrfHsOXlP88GaAMxL9zldwA+MC3Hl5eer1sXHV46FqIHoYv8O9W5wQF3FWR2JyMna+RWLiZwVOeouzrevI+rKir39z9SUrJ02buXKPFmTwJyESj56ORIxz4/DQ+ouAYQEcROXm5ukLYSIWhdiukCkQqTEwzQxPq5aFx/PwtKPG7cYB/FgsjhO9IKIoW9M0JDAnPgx+l1duQMf4avdf8xJfzAQSREJ6QhMNxAVIhVE5fQwLSa+IpZXZv7OyIhF+Ym9mGJyckJdzaewqFhduYMjD4Jx8n3n9nJllTh6EcmQ+6WTMIsKeBYWnk4s+NqSUtWSIFq9V13FgR2OhnTzordH1k6J7NbybdIvLzkQHgwc525Qzkm5pP0t0RT4OBpmUQFfEau357kM+/rbFZ3xOsg1cJzQJwICv3Pa9KCgJB+LrudSGBORBf57Qc+ddHBP/WIusIEtoLXxksMtlFjsp7h/ty20ogK+hIWJ4CnR8w9EMKf8AscGFl7PURAFTC8GRA0f8XmBxoXQ8MnC69gQKOwhFN1/gIhHQsVxCVuAvhG9MK6ej5qgr6dbfiQNM1llJYXu3xsYxidGkneGybiIhWMKX9CTEeaEeCnBRyFjBD4KGSOwsBgjsLAYI7CwGCOwsBgjsLAYI7CwGCOwsBgjsLAYAwjxD7iKRW82YBQSAAAAAElFTkSuQmCC"
+    },
+    {
+      "id": 1773648874718,
+      "userId": 1773648606535,
+      "userName": "cемен",
+      "caption": "",
+      "time": "16.03.2026, 11:14:34",
+      "created_at": "2026-03-16T08:14:34.718Z",
+      "likes": 0,
+      "comments": [],
+      "poll": [
+        "1",
+        "2"
+      ],
+      "pollVotes": [
+        0,
+        0
+      ],
+      "votedUsers": []
+    },
+    {
+      "id": 1773648867608,
+      "userId": 1773648606535,
+      "userName": "cемен",
+      "caption": "sd",
+      "time": "16.03.2026, 11:14:27",
+      "created_at": "2026-03-16T08:14:27.608Z",
+      "likes": 0,
+      "comments": []
+    },
+    {
+      "id": 1773306520665,
+      "userId": 1773305720061,
+      "userName": "семен",
+      "caption": "ыв",
+      "time": "12.03.2026, 12:08:40",
+      "created_at": "2026-03-12T09:08:40.665Z",
+      "comments": []
+    },
+    {
+      "id": 1773306413488,
+      "userId": 1773305720061,
+      "userName": "семен",
+      "caption": "л",
+      "time": "12.03.2026, 12:06:53",
+      "created_at": "2026-03-12T09:06:53.488Z",
+      "comments": []
+    },
+    {
+      "id": 1773305784456,
+      "userId": 1773305720061,
+      "userName": "семен",
+      "caption": "sd",
+      "time": "12.03.2026, 11:56:24",
+      "created_at": "2026-03-12T08:56:24.456Z",
+      "comments": []
+    },
+    {
+      "id": 1773305183500,
+      "userId": 1773302128637,
+      "userName": "семен",
+      "caption": "смсм",
+      "time": "12.03.2026, 11:46:23",
+      "created_at": "2026-03-12T08:46:23.500Z",
+      "comments": []
+    },
+    {
+      "id": 1773304801408,
+      "userId": 1773302128637,
+      "userName": "семен",
+      "caption": "вава",
+      "time": "12.03.2026, 11:40:01",
+      "created_at": "2026-03-12T08:40:01.408Z",
+      "comments": []
+    }
+  ]
+}

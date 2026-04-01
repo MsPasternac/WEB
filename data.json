@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": 1773302128637,
+      "name": "семен",
+      "email": "1@gmail.com",
+      "password": "123456",
+      "bio": "Новый пользователь",
+      "avatar": "avatar-placeholder.jpg",
+      "posts": 0,
+      "followers": 0,
+      "following": 0,
+      "reg_date": "2026-03-12T07:55:28.637Z"
+    }
+  ],
+  "posts": [],
+  "comments": []
+}

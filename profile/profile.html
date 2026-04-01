@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Профиль</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="../mini-profile/css/mini-profile.css">
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <div class="version-btn" id="versionBtn">
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <div class="profile-layout">
+        <!-- ЛЕВАЯ КОЛОНКА - ПРОФИЛЬ И ПОСТЫ -->
+        <div class="profile-main">
+            <div class="profile-card">
+                <div class="profile-avatar" id="profile-avatar">
+                    <div class="default-avatar">?</div>
+                </div>
+                <div class="profile-info">
+                    <h2 id="profile-name">Загрузка...</h2>
+                    <div class="profile-tag" id="profile-tag">@...</div>
+                    <div class="profile-bio" id="profile-bio">...</div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="profile-posts">0</span>
+                            <span class="stat-label">постов</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="profile-followers">0</span>
+                            <span class="stat-label">подписчиков</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="profile-following">0</span>
+                            <span class="stat-label">подписок</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-posts">
+                <h3>Мои посты</h3>
+                <div class="posts-grid" id="posts-grid">
+                    <div class="empty-state">Загрузка постов...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА - БОКОВОЕ МЕНЮ -->
+        <div class="profile-sidebar">
+            <div class="profile-mini-card" id="profile-mini-card">
+                <div class="profile-mini-avatar" id="profile-mini-avatar"></div>
+                <h3 onclick="showMiniProfile(currentUser?.id)" id="sidebar-name">Загрузка...</h3>
+            </div>
+
+            <div class="controls-card">
+                <div class="control-buttons">
+                    <a href="/feed.html" class="control-btn">
+                        <span class="btn-text">Лента</span>
+                    </a>
+                    
+                    <a href="/edit-profile.html" class="control-btn">
+                        <span class="btn-text">Редактировать профиль</span>
+                    </a>
+                    
+                    <a href="/index.html" class="control-btn logout">
+                        <span class="btn-text"> Выйти</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/animations.js"></script>
+    <script src="../js/changelog.js"></script>
+    <script src="../mini-profile/js/mini-profile.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        // Проверка обновлений версииф
+        async function checkVersionSilent() {
+            try {
+                const response = await fetch('/changelog.json?t=' + Date.now());
+                if (response.ok) {
+                    const changelog = await response.json();
+                    const versionElement = document.getElementById('versionText');
+                    if (versionElement && versionElement.textContent !== `v${changelog.version}`) {
+                        versionElement.textContent = `v${changelog.version}`;
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка проверки версии:', error);
+            }
+        }
+        
+        setInterval(checkVersionSilent, 30000);
+        checkVersionSilent();
+    </script>
+</body>
+</html>

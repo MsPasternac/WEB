@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Создать пост</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/create-post.css">
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+        <video id="bgVideo" class="bg-video" autoplay loop muted playsinline style="display: none;"></video>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text" id="versionText">v1.0.1</span>
+    </div>
+
+    <main class="post-main">
+        <div class="post-container">
+            <a href="/feed.html" class="back-button">← Назад к ленте</a>
+            
+            <div class="form-card">
+                <h2>📝 Создать новый пост</h2>
+                
+                <form id="create-post-form">
+                    <!-- Текст поста -->
+                    <div class="form-group">
+                        <label>📝 Текст поста</label>
+                        <textarea id="post-caption" placeholder="Что у вас нового?"></textarea>
+                    </div>
+                    
+                    <!-- Загрузка изображения -->
+                    <div class="image-upload-section">
+                        <div class="upload-tabs">
+                            <button type="button" class="upload-tab active" id="tab-file">📁 Загрузить файл</button>
+                            <button type="button" class="upload-tab" id="tab-url">🔗 По ссылке</button>
+                        </div>
+                        
+                        <div id="file-panel" class="upload-panel active">
+                            <input type="file" id="image-file" accept="image/*" style="display: none;">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('image-file').click()">
+                                📂 Выбрать изображение
+                            </button>
+                            <p class="hint">Поддерживаются: JPG, PNG, GIF</p>
+                        </div>
+                        
+                        <div id="url-panel" class="upload-panel">
+                            <div class="url-input">
+                                <input type="text" id="image-url" placeholder="https://example.com/image.jpg">
+                                <button type="button" onclick="loadImageFromUrl()">Загрузить</button>
+                            </div>
+                            <p class="hint">Вставьте ссылку на изображение</p>
+                        </div>
+                        
+                        <div class="image-preview" id="image-preview">
+                            <img id="preview-img" alt="Предпросмотр">
+                            <button type="button" class="clear-image-btn" onclick="clearImage()">🗑️ Очистить</button>
+                        </div>
+                        <input type="hidden" id="post-image">
+                    </div>
+                    
+                    <!-- Опрос -->
+                    <div class="poll-section" id="poll-section">
+                        <div class="poll-header">
+                            <h3>📊 Опрос</h3>
+                            <div>
+                                <button type="button" class="add-poll-btn" id="add-poll-btn">+ Добавить опрос</button>
+                                <button type="button" class="remove-poll-btn" id="remove-poll-btn" style="display: none;">🗑️ Удалить опрос</button>
+                            </div>
+                        </div>
+                        <div id="poll-options" class="poll-options"></div>
+                        <button type="button" class="add-option-btn" id="add-option-btn" style="display: none;">+ Добавить вариант</button>
+                        <div class="poll-note" id="poll-note">Добавьте опрос, чтобы узнать мнение подписчиков</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">🚀 Опубликовать</button>
+                        <button type="button" class="cancel-btn" onclick="window.location.href='/feed.html'">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/animations.js"></script>
+    <script src="js/create-post.js"></script>
+</body>
+</html>

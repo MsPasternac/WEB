@@ -1,0 +1,130 @@
+/* mini-profile/css/mini-profile.css */
+
+.mini-profile-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    background: rgba(20, 20, 30, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 20px;
+    z-index: 10000;
+    border: 1px solid rgba(139, 0, 0, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.mini-profile-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #8B0000, #5a0000);
+    border: 3px solid #8B0000;
+}
+
+.mini-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mini-profile-avatar .default-avatar {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+}
+
+.mini-profile-name {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.mini-profile-tag {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.mini-profile-bio {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.mini-profile-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mini-profile-stats div {
+    text-align: center;
+}
+
+.mini-profile-stats .number {
+    font-size: 18px;
+    font-weight: bold;
+    color: #8B0000;
+}
+
+.mini-profile-stats .label {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.mini-profile-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.mini-profile-btn {
+    flex: 1;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.mini-profile-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mini-profile-btn.primary {
+    background: #8B0000;
+}
+
+.mini-profile-btn.primary:hover {
+    background: #6a0000;
+}

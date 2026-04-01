@@ -1,0 +1,231 @@
+/* start/css/auth.css - стили для страниц авторизации */
+
+/* Контейнер */
+.auth-wrapper {
+    width: 100%;
+    max-width: 380px;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 40px 35px;
+    transition: all 0.3s;
+    animation: cardSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-container:hover {
+    border-color: rgba(139, 0, 0, 0.4);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    background: linear-gradient(135deg, #fff, #aaccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: lowercase;
+}
+
+/* Переключатель */
+.login-toggle {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 60px;
+    padding: 5px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.toggle-btn.active {
+    background: #8B0000;
+    color: white;
+}
+
+.toggle-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Форма */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #8B0000;
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.01);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.input-type-badge {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+.hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 6px;
+    padding-left: 4px;
+}
+
+/* Кнопка входа */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+
+.login-btn.normal {
+    background: #8B0000;
+}
+
+.login-btn.normal:hover {
+    background: #6a0000;
+    transform: translateY(-2px);
+}
+
+.login-btn.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.login-btn.glass:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Ссылка регистрации */
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.footer a {
+    color: #8B0000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.footer a:hover {
+    color: #a00000;
+    text-decoration: underline;
+}
+
+/* Сообщения */
+.error-message {
+    background: rgba(255, 107, 107, 0.2);
+    border: 1px solid #ff6b6b;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #ff6b6b;
+    font-size: 13px;
+    text-align: center;
+    animation: shake 0.4s;
+}
+
+.success-message {
+    background: rgba(78, 205, 196, 0.2);
+    border: 1px solid #4ecdc4;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 20px;
+    color: #4ecdc4;
+    font-size: 13px;
+    text-align: center;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .auth-wrapper {
+        padding: 15px;
+    }
+    
+    .auth-container {
+        padding: 30px 25px;
+    }
+    
+    .auth-container h2 {
+        font-size: 24px;
+    }
+    
+    .toggle-btn {
+        padding: 8px;
+        font-size: 13px;
+    }
+    
+    .form-input {
+        padding: 12px 14px;
+    }
+    
+    .login-btn {
+        padding: 12px;
+    }
+}

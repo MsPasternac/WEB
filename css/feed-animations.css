@@ -1,0 +1,300 @@
+/* ===== АНИМАЦИИ ДЛЯ ЛЕНТЫ ===== */
+
+/* Анимация появления элементов */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ===== АНИМАЦИИ ДЛЯ КНОПКИ СОЗДАНИЯ ПОСТА ===== */
+
+/* Обычное состояние кнопки */
+.create-post-button-container {
+    margin: 20px 0;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+    position: relative;
+    z-index: 101;
+}
+
+/* Состояние кнопки при скролле */
+.create-post-button-container.scrolled {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    margin: 0;
+    z-index: 1000;
+    animation: slideInRight 0.4s ease forwards;
+}
+
+.create-post-button-container.scrolled .glass-btn {
+    padding: 12px 25px;
+    font-size: 16px;
+    box-shadow: 0 10px 30px rgba(90, 0, 0, 0.5);
+}
+
+/* ===== АНИМАЦИИ ДЛЯ ПРАВОЙ ПАНЕЛИ ===== */
+
+.profile-sidebar-right {
+    position: fixed;
+    right: 30px;
+    top: 100px;
+    width: 280px;
+    z-index: 100;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: slideInRight 0.5s ease forwards;
+}
+
+/* Состояние правой панели при скролле */
+.profile-sidebar-right.scrolled {
+    top: 90px; /* Чуть ниже кнопки */
+    right: 20px;
+    width: 260px;
+}
+
+/* Анимации для карточек */
+.profile-mini-card,
+.controls-card {
+    transition: all 0.3s ease;
+    animation: scaleIn 0.4s ease forwards;
+}
+
+/* Анимации для кнопок управления */
+.control-btn {
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.control-btn:hover::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    20% {
+        transform: scale(25, 25);
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+        transform: scale(40, 40);
+    }
+}
+
+/* Анимации для постов */
+.post {
+    animation: slideUp 0.5s ease forwards;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.post:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Анимации для аватаров */
+.post-avatar,
+.profile-mini-avatar,
+.comment-avatar {
+    transition: transform 0.3s ease;
+}
+
+.post-avatar:hover,
+.profile-mini-avatar:hover,
+.comment-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Анимации для изображений */
+.post-image {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.post-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Анимации для кнопок */
+.glass-btn,
+.profile-button,
+.post-action-btn,
+.like-btn,
+.comment-submit,
+.poll-vote-btn {
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover,
+.profile-button:hover,
+.post-action-btn:hover,
+.like-btn:hover,
+.comment-submit:hover,
+.poll-vote-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.glass-btn:active,
+.profile-button:active,
+.post-action-btn:active,
+.like-btn:active,
+.comment-submit:active,
+.poll-vote-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Анимация для лайка */
+.like-btn.liked {
+    animation: pulse 0.3s ease;
+}
+
+/* Анимация для комментариев */
+.comment {
+    animation: slideUp 0.3s ease forwards;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.comment:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+/* Анимация для опросов */
+.poll-vote-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.poll-vote-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.poll-vote-btn:hover::before {
+    left: 100%;
+}
+
+/* Анимация для бейджей */
+.notification-badge,
+.namesake-badge {
+    animation: scaleIn 0.3s ease;
+    transition: all 0.3s ease;
+}
+
+.notification-badge:hover,
+.namesake-badge:hover {
+    transform: scale(1.2);
+}
+
+/* Адаптивные анимации */
+@media (max-width: 1000px) {
+    .create-post-button-container.scrolled {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .profile-sidebar-right.scrolled {
+        top: 80px;
+    }
+}
+
+/* Анимация загрузки */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.loading {
+    background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Анимация для модального окна */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.modal img {
+    animation: scaleIn 0.3s ease forwards;
+}

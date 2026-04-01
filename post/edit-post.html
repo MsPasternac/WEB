@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFeed — Редактировать пост</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/post.css">
+</head>
+<body>
+    <!-- Фон и затемнение -->
+    <div class="bg-container">
+        <img class="bg-image" id="bgImage" src="" alt="background">
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Кнопка смены фона -->
+    <button class="bg-toggle-btn normal" id="bgToggleBtn">🎬</button>
+
+    <!-- Кнопка версии -->
+    <div class="version-btn" id="versionBtn">
+        <span class="icon">📋</span>
+        <span class="text">v1.0.1</span>
+    </div>
+
+    <!-- Лоадер -->
+    <div class="loader" id="loader" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="post-main">
+        <div class="post-container">
+            <a href="../feed.html" class="back-button">← Назад к ленте</a>
+            
+            <div class="form-card">
+                <h2>✏️ Редактировать пост</h2>
+                
+                <form id="edit-post-form">
+                    <div class="form-group">
+                        <label>📝 Текст поста</label>
+                        <textarea id="post-caption" placeholder="Что у вас нового?"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🖼️ Изображение</label>
+                        <input type="file" id="image-file" accept="image/*">
+                        <input type="text" id="image-url" placeholder="Или вставьте ссылку на изображение" style="margin-top: 10px;">
+                        <input type="hidden" id="post-image">
+                        <button type="button" id="clear-image" class="clear-btn" style="margin-top: 10px; background: rgba(255,255,255,0.1); border: none; padding: 6px 12px; border-radius: 20px; color: white; cursor: pointer;">Очистить</button>
+                    </div>
+                    
+                    <div class="image-preview" id="image-preview">
+                        <img id="preview-img" alt="Предпросмотр">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">💾 Сохранить изменения</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/animations.js"></script>
+    <script src="js/edit-post.js"></script>
+</body>
+</html>

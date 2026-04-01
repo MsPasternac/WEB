@@ -1,0 +1,610 @@
+/* feed/search/css/search.css - стили для страницы поиска (основаны на feed.css) */
+
+.search-main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.search-container {
+    width: 100%;
+}
+
+/* ===== ЗАГОЛОВОК ПОИСКА ===== */
+.search-header {
+    margin-bottom: 30px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.search-header h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== ПОЛЕ ПОИСКА ===== */
+.search-box {
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 60px;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #8B0000;
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.3);
+}
+
+.search-input {
+    flex: 1;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    font-family: inherit;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-button {
+    background: #8B0000;
+    border: none;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.search-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.4s ease;
+}
+
+.search-button:hover::before {
+    left: 100%;
+}
+
+.search-button:hover {
+    background: #6a0000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+}
+
+body.bg-active .search-box {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+body.bg-active .search-button {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body.bg-active .search-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== СТАТИСТИКА РЕЗУЛЬТАТОВ ===== */
+.results-stats {
+    text-align: center;
+    padding: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 40px;
+    margin: 20px 0;
+    backdrop-filter: blur(10px);
+    animation: fadeInScale 0.3s ease;
+}
+
+/* ===== СПИСОК РЕЗУЛЬТАТОВ ===== */
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Карточка пользователя */
+.result-item {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 15px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: resultSlideIn 0.4s ease backwards;
+}
+
+.result-item:nth-child(1) { animation-delay: 0.05s; }
+.result-item:nth-child(2) { animation-delay: 0.1s; }
+.result-item:nth-child(3) { animation-delay: 0.15s; }
+.result-item:nth-child(4) { animation-delay: 0.2s; }
+.result-item:nth-child(5) { animation-delay: 0.25s; }
+.result-item:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes resultSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.result-item:hover {
+    transform: translateY(-3px);
+    border-color: #8B0000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+body.bg-active .result-item {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Аватар пользователя */
+.result-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #5a0000, #2a0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.result-item:hover .result-avatar {
+    border-color: #8B0000;
+}
+
+.result-avatar img,
+.result-avatar video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.result-avatar .default-avatar {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Информация о пользователе */
+.result-info {
+    flex: 1;
+}
+
+.result-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    transition: color 0.2s;
+}
+
+.result-item:hover .result-name {
+    color: #aaccff;
+}
+
+.result-tag {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-left: 8px;
+}
+
+.result-bio {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+/* Количество подписчиков */
+.result-followers {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.result-item:hover .result-followers {
+    background: rgba(139, 0, 0, 0.3);
+    color: white;
+}
+
+/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 24px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+/* ===== ЛОАДЕР ===== */
+.loader {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #8B0000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Лоадер для поиска */
+.loading-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    animation: fadeInScale 0.3s ease;
+}
+
+.spinner-small {
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #8B0000;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+/* ===== ПРАВАЯ ПАНЕЛЬ (как в feed) ===== */
+.feed-sidebar {
+    position: fixed;
+    right: 30px;
+    top: 100px;
+    width: 280px;
+    z-index: 100;
+    transition: all 0.4s ease;
+    animation: slideInRight 0.5s ease forwards;
+}
+
+.feed-sidebar.scrolled {
+    top: 20px;
+    right: 20px;
+}
+
+/* Мини-профиль в правой панели */
+.profile-mini-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+body.bg-active .profile-mini-card {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.profile-mini-avatar {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: linear-gradient(135deg, #5a0000, #2a0000);
+    border: 3px solid;
+    transition: border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-mini-avatar img,
+.profile-mini-avatar video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-mini-avatar .default-avatar {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+}
+
+.profile-mini-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: white;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.profile-mini-card h3:hover {
+    color: #aaccff;
+}
+
+.profile-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.profile-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Блок управления */
+.controls-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 15px;
+}
+
+body.bg-active .controls-card {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.control-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(3px);
+}
+
+.control-btn.active {
+    background: rgba(139, 0, 0, 0.3);
+    border-color: #8B0000;
+}
+
+.control-btn .btn-text {
+    flex: 1;
+    text-align: left;
+}
+
+.notification-badge {
+    background: #8B0000;
+    color: white;
+    font-size: 11px;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    transition: all 0.3s ease;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); background: #ff6b6b; }
+    100% { transform: scale(1); }
+}
+
+@keyframes badgePulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); background: #ff6b6b; }
+    100% { transform: scale(1); }
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1000px) {
+    .feed-sidebar {
+        position: static;
+        width: 100%;
+        margin-top: 30px;
+    }
+    
+    .feed-sidebar.scrolled {
+        position: fixed;
+        top: 80px;
+        right: 10px;
+        width: calc(100% - 20px);
+    }
+    
+    .search-main {
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-main {
+        padding: 15px;
+    }
+    
+    .search-header h1 {
+        font-size: 22px;
+    }
+    
+    .search-box {
+        flex-direction: column;
+        border-radius: 24px;
+        gap: 8px;
+        padding: 12px;
+    }
+    
+    .search-input {
+        padding: 12px 16px;
+        border-radius: 40px;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .search-button {
+        padding: 10px 20px;
+        width: 100%;
+    }
+    
+    .result-item {
+        padding: 12px;
+        gap: 12px;
+    }
+    
+    .result-avatar {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .result-name {
+        font-size: 14px;
+    }
+    
+    .result-tag {
+        font-size: 11px;
+    }
+    
+    .result-bio {
+        font-size: 12px;
+    }
+    
+    .result-followers {
+        font-size: 10px;
+        padding: 2px 8px;
+    }
+    
+    .results-stats {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+
+/* Стеклянные карточки для пустого состояния */
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 40px 20px;
+}
+
+body.bg-active .glass-card {
+    background: rgba(0, 0, 0, 0.5);
+}
